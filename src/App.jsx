@@ -1,18 +1,40 @@
-import { useEffect, useState } from "react";
 import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import RequireAuth from "./middleware/RequireAuth";
+import Profile from "./components/Profile";
+import Login from "./components/Login";
+import Logout from "./components/Logout";
+import UserList from "./components/UserList";
 
 function App() {
-  const [message, setMessage] = useState("...Loading...");
-  async function fetchData() {
-    const result = await fetch("http://localhost:3000/api/test_api");
-    const data = await result.json();
-    console.log("result: ", result);
-    console.log("data:", data);
-    setMessage(data.message);
-  }
-  useEffect(() => {
-    fetchData();
-  }, []);
-  return <div>Message: {message}</div>;
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/profile"
+        element={
+          <RequireAuth>
+            <Profile />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/users"
+        element={
+          <RequireAuth>
+            <UserList />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/logout"
+        element={
+          <RequireAuth>
+            <Logout />
+          </RequireAuth>
+        }
+      />
+    </Routes>
+  );
 }
 export default App;
