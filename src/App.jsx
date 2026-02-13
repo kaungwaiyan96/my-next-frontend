@@ -1,5 +1,5 @@
 import "./App.css";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, Navigate } from "react-router-dom";
 import RequireAuth from "./middleware/RequireAuth";
 import Profile from "./components/Profile";
 import Login from "./components/Login";
@@ -9,6 +9,7 @@ import UserList from "./components/UserList";
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
       <Route
         path="/profile"
